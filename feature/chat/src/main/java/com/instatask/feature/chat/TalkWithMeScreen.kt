@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
+import androidx.compose.foundation.layout.imePadding
 
 @HiltViewModel
 class TalkViewModel @Inject constructor(
@@ -75,7 +76,7 @@ fun TalkWithMeScreen(
             )
         },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
+        Column(Modifier.fillMaxSize().imePadding()) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -86,7 +87,7 @@ fun TalkWithMeScreen(
                     Switch(checked = !showPrompts, onCheckedChange = { showPrompts = !it })
                 }
             }
-            LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp),state = listState) {
                 items(messages, key = { it.messageId }) { message ->
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
